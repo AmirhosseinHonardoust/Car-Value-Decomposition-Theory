@@ -1,0 +1,26 @@
+name: Notes sync
+
+on:
+  schedule:
+    - cron: "0 9 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Make commits
+        run: |
+          git config user.name "AmirhosseinHonardoust"
+          git config user.email "88084572+AmirhosseinHonardoust@users.noreply.github.com"
+          for i in $(seq 1 15); do
+            echo "$(date -u +%Y-%m-%dT%H:%M:%S) #$i" >> notes.txt
+            git add notes.txt
+            git commit -m "Update notes"
+          done
+          git push
